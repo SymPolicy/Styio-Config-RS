@@ -1,0 +1,2 @@
+__ : R := (a: i64, a: bool)
+@export { R }

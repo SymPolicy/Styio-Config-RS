@@ -1,0 +1,2 @@
+# f := (x: bool) ?= { _ => 1 true => 2 }
+@export { f }

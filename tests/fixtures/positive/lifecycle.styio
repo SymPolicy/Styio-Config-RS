@@ -1,0 +1,8 @@
+__ : Event := { Opened, Updated(path: string), Closed }
+__ : Decision := { Permit, Note(text: string) }
+# decide : Decision := (e: Event) ?= {
+  Opened, Closed => Permit
+  Updated(path: p) => Note(text: p)
+}
+sample: Decision := decide(Event.Updated("example.txt"))
+@export { Event, Decision, decide, sample }

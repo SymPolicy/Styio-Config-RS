@@ -1,0 +1,2 @@
+__ : A := (child: A)
+@export { A }

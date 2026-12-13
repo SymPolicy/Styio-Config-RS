@@ -1,0 +1,3 @@
+__ : R := (port: u16)
+x: R := (port: 5, typo: 6)
+@export { R, x }

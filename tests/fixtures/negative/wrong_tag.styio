@@ -1,0 +1,3 @@
+__ : Choice := { Yes, No }
+x := Choice.Unknown
+@export { x, Choice }

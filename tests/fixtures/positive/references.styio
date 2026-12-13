@@ -1,0 +1,4 @@
+__ : Inputs := (room: env_ref, placeholder: secret_ref, note?: string)
+inputs: Inputs := (placeholder: @secret("placeholder"), room: @env("DEMO_ROOM"))
+display := inputs.note | "none"
+@export { inputs, Inputs, display }
