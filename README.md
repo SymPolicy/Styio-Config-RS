@@ -213,38 +213,6 @@ exact primary spans. `context_rules` illustrates immutable entry selection;
 `lifecycle` exports a callable for event dispatch. These are examples, not
 built-in domain schemas.
 
-### Cross-implementation checks
-
-The local fixtures test the Rust implementation. To compare canonical IR v1
-and primary diagnostics across implementations, run the separate
-`pinned_styio_corpus` test through `scripts/verify-parity.sh`. It is ignored
-by the default test runs because it needs a corpus and compiler driver.
-
-Use a local Styio checkout and the full commit ID containing the corpus.
-Pass an executable driver for the C++ compiler built from that same commit.
-Both paths must be absolute.
-
-```sh
-CARGO_NET_OFFLINE=true sh scripts/verify-parity.sh \
-  /absolute/path/to/Styio FULL_STYIO_COMMIT /absolute/path/to/compiler-driver
-```
-
-The runner extracts only `tests/conformance/config/` from that commit without
-modifying the Styio checkout. The corpus must contain positive and negative
-case directories. Each case needs `styio.toml`, its sole top-level `.styio`
-or `.io` source (or exactly one `entry.styio` or `entry.io` if there are
-multiple sources), and exactly one of
-`expected.ir.json` (raw canonical bytes) or `expected.diagnostics.json`
-(an ordered array of primary `{code, file, line, column}` records). Paths in
-diagnostics are case-relative and line and column are one-based. Only when
-the Rust diagnostic has no `file` does the runner use the case entry. The driver runs
-in the case directory with the relative entry path as its only argument. It
-must invoke the pinned C++ compiler, preserve stdout byte-for-byte and exit 0
-on success, or normalize actual C++ diagnostics to the same JSON array on
-stderr and exit 1 on compilation failure. Other failures must not be reported
-as diagnostics. The runner checks both implementations against the same
-goldens, including the complete array of primary diagnostics.
-
 ## License
 
 Apache-2.0. See [LICENSE](LICENSE).
