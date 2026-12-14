@@ -1,0 +1,6 @@
+# adjust := (x: i64, offset: i64 := 2) => x + offset
+# choose := (yes: bool, x: i64) => ?(yes) => adjust(x) | x
+answer := choose(true, 5)
+high: u64 := 18446744073709551615
+low: i64 := -9223372036854775808
+@export { choose, answer, low, high }

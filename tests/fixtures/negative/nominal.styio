@@ -1,0 +1,5 @@
+__ : A := (x: bool)
+__ : B := (x: bool)
+a: A := (x: false)
+b: B := a
+@export { b, B }

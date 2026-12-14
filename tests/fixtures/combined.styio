@@ -1,0 +1,42 @@
+//! Public directory of fictional exhibition halls.
+
+/// How a visitor enters a hall.
+__ : Entry := {
+  WalkIn,
+  Tour(label: string),
+}
+
+__ : Hall := (
+  id: string,
+  theme: { "art", "music", "history" },
+  base_url: url,
+  entry: Entry := WalkIn,
+  poster: env_ref,
+  exhibits: list[string],
+)
+
+__ : Catalog := (schema_version: u32, halls: list[Hall])
+
+atrium: Hall := (
+  id: "atrium",
+  theme: "art",
+  base_url: url("https://museum.example.org/map"),
+  poster: @env("DEMO_ATRIUM"),
+  exhibits: ["kite", "bell"],
+)
+
+# wing := (name: string, exhibits: list[string] := []) => (
+  ..atrium,
+  id: $"wing-{name}",
+  base_url: url($"https://{name}.museum.example.org"),
+  entry: Tour("guided"),
+  poster: @env("DEMO_WING"),
+  exhibits: [..atrium.exhibits, ..exhibits],
+)
+
+catalog: Catalog := (
+  schema_version: 1,
+  halls: [atrium, wing("oak"), wing("elm", exhibits: ["vase"])],
+)
+
+@export { catalog, Catalog, Hall, Entry }

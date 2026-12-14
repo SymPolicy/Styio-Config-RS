@@ -1,0 +1,1 @@
+{"styio_ir":1,"edition":"2026","module":"sample/duplicate_map","types":{},"values":{"sample/duplicate_map.x":{"type":{"dict":{"key":"string","value":"i64"}},"value":{"a":2}}},"callables":{}}

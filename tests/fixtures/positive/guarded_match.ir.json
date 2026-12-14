@@ -1,0 +1,1 @@
+{"styio_ir":1,"edition":"2026","module":"sample/guarded_match","types":{},"values":{"sample/guarded_match.name":{"type":"string","value":"one"},"sample/guarded_match.pick":{"type":"bool","value":false}},"callables":{}}

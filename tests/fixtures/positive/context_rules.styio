@@ -1,0 +1,9 @@
+//! Rules for querying stored entries.
+/// Select by kind, preserving a bounded amount of surrounding text.
+__ : Selector := (
+    kind: { "note", "event" },
+    radius: u16 := 2,
+    label?: string,
+)
+rules: list[Selector] := [(kind: "note"), (label: "review", kind: "event", radius: 3)]
+@export { rules, Selector }

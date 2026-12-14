@@ -1,0 +1,3 @@
+[package]
+name = "sample"
+edition = "2030"

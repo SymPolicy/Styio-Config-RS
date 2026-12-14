@@ -1,0 +1,13 @@
+[package]
+name = "styio-config-ffi"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "staticlib", "rlib"]
+
+[dependencies]
+styio-config = { path = "../..", features = ["eval"] }
+serde_json = "1"

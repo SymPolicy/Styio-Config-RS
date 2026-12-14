@@ -1,0 +1,3 @@
+__ : R := (flag: bool)
+x: R := (flag: true)
+@export { x }

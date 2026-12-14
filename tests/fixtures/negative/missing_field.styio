@@ -1,0 +1,3 @@
+__ : R := (a: string, b: bool)
+x: R := (a: "one")
+@export { R, x }

@@ -1,0 +1,2 @@
+x := "雪" + false
+@export { x }

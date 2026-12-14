@@ -1,0 +1,1 @@
+{"styio_ir":1,"edition":"2026","module":"sample/data","types":{},"values":{"sample/data.empty":{"type":{"list":"string"},"value":[]},"sample/data.entries":{"type":{"dict":{"key":"string","value":{"tuple":["bool","i64"]}}},"value":{"𐀀":[true,41],"":[false,-1]}},"sample/data.text":{"type":"string","value":"snow 雪\n\t\u0000\\\""}},"callables":{}}

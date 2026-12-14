@@ -1,0 +1,9 @@
+entries: dict[string, (bool, i64)] := dict {
+  "": (false, -1),
+  "𐀀": (true, answer),
+}
+answer := seed * 2 + 1
+seed := 20
+empty: list[string] := []
+text := "snow 雪\n\t\0\\\""
+@export { text, entries, empty }

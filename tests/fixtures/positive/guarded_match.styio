@@ -1,0 +1,7 @@
+# label := (n: i64) ?= {
+  1 ?(n > 0) => "one"
+  _ => "other"
+}
+name := label(1)
+pick := false && (5 / 0 == 0)
+@export { name, pick }

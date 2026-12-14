@@ -1,0 +1,3 @@
+__ : R := (count: i32 ?(count > 0))
+x: R := (count: -2)
+@export { x, R }

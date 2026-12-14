@@ -1,0 +1,7 @@
+__ : Stage := { First, Last }
+# advance := (p: Stage, ready: bool) ?= {
+  (First, true) => Last
+  _ => p
+}
+finished: Stage := advance(ready: true, p: First)
+@export { advance, Stage, finished }

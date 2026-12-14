@@ -1,0 +1,2 @@
+x := @env("BAD-NAME")
+@export { x }

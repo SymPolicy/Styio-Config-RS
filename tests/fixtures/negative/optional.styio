@@ -1,0 +1,4 @@
+__ : R := (a: i64, b?: string)
+r: R := (a: 1)
+x := r.b
+@export { x }
